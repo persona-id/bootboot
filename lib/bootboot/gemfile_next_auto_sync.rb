@@ -54,7 +54,11 @@ module Bootboot
       unlock = current_definition.instance_variable_get(:@unlock)
       definition = Bundler::Definition.build(GEMFILE, lock, unlock)
       definition.resolve_remotely!
-      definition.lock(lock)
+      if Bundler::VERSION >= "4"
+        definition.lock
+      else
+        definition.lock(lock)
+      end
     ensure
       ENV.delete(env)
       ENV.delete("BOOTBOOT_UPDATING_ALTERNATE_LOCKFILE")
